@@ -2,150 +2,223 @@
   "id": "munck_friarbrev_1896",
   "title": "Albert Munck af Rosenschöld - Friarbrev till fru von Sydow, 1896",
   "type": "primary_source",
-  
   "full_text": "Fru von Sydow\nDet har säkert icke undgått fru von Sydow, att jag visat Elisabeth mera uppmärksamhet än som äfven en långvarig bekantskap kan förklara. Jag är djupt fästad vid henne och min högsta önskan här på jorden är att få henne till hustru. Jag har talat med henne derom och då jag nu vet att äfven hon älskar mig, inser jag omöjligheten af att kunna sammanträffa med henne utan såsom hennes trolofvade, fastän jag nog inser att osäkerheten beträffande min framtid gjort det önskvärdt att en förklaring oss emellan ännu någon tid fått anstå. Redan förut är jag af tacksamhet och tillgifvenhet fästad vid Elisabeths familj och kunde jag nu få den lyckan att blifva medlem af densamma, skall jag med Elisabeths hjelp försöka att göra mig värdig en sådan heder. Jag vore tacksam, om fru von Sydow med några ord ville svara mig, om vi få lof att öppet inför verlden erkänna, att vi hålla af hvarandra.\nMed vördnad och tillgifvenhet\nA Munck af Rosenschöld\nCarlshamn den 15 december 1896.\nKÄLLA: Munck af Rosenschölds släktarkiv 1F:9/4989, Malmö stadsarkiv",
-  
   "level1": {
-    "instruction": "Albert Munck af Rosenschöld skriver till Elisabeths mamma för att be om tillstånd att gifta sig. Hitta orden som visar 1800-talets sociala koder och maktstrukturer.",
-    
+    "intro": "I december 1896 är Albert Munck af Rosenschöld kär i Elisabeth, och hon älskar honom. Men innan de kan visa det öppet skriver han det här brevet till hennes mamma, fru von Sydow.",
+    "instruction": "Hitta orden som visar vem som bestämmer och hur Albert uttrycker sig för att få ja.",
     "step1": {
-      "title": "Steg 1: Vem har makten?",
-      "instruction": "Vem ber Albert om lov? Vem fattar beslutet? Klicka på orden som visar detta.",
-      "hint": "Leta efter vem han skriver till, vem han ber om 'lof', och vad han vill få 'svara'.",
-      "text_highlight": "Fru von Sydow\nDet har säkert icke undgått fru von Sydow, att jag visat Elisabeth mera uppmärksamhet än som äfven en långvarig bekantskap kan förklara. [...] Jag vore tacksam, om fru von Sydow med några ord ville svara mig, om vi få lof att öppet inför verlden erkänna, att vi hålla af hvarandra.",
-      "correct_words": ["Fru von Sydow", "svara", "lof", "verlden", "erkänna"],
-      "success_threshold": 3,
+      "title": "Steg 1: Vem bestämmer?",
+      "instruction": "Vem är det som ska säga ja? Och vad vill Albert få tillåtelse att göra?",
+      "hint": "Börja med namnet på den som ska svara. Fråga dig sedan: vad är det Albert och Elisabeth inte kan göra än?",
+      "word_help": "Gammal svenska: ”lof” betyder lov, alltså tillåtelse. ”Verlden” betyder världen. ”Hålla af hvarandra” betyder att de älskar varandra.",
+      "text_highlight": "Jag vore tacksam, om fru von Sydow med några ord ville svara mig, om vi få lof att öppet inför verlden erkänna, att vi hålla af hvarandra.",
+      "correct_words": [
+        "fru von Sydow",
+        "få lof",
+        "öppet inför verlden erkänna"
+      ],
+      "success_threshold": 2,
       "feedback": {
-        "Fru von Sydow": "Rätt! Han skriver till MAMMAN, inte till Elisabeth själv.",
-        "svara": "Ja! Det är mamman som ska ge sitt svar.",
-        "lof": "Nyckelord! De behöver 'lov' [= tillstånd] från mamman.",
-        "verlden": "Världen - de behöver tillstånd att visa sitt förhållande offentligt.",
-        "erkänna": "De kan inte öppet erkänna sin kärlek utan mammans godkännande."
+        "fru von Sydow": "Rätt! Det är Elisabeths mamma som ska ge sitt svar.",
+        "få lof": "Rätt! ”Lof” betyder lov. Albert ber om tillåtelse.",
+        "öppet inför verlden erkänna": "Rätt! Det är detta han vill få lov till: att de ska kunna visa sin kärlek för alla."
       },
-      "missing_feedback": "Läs igen: Vem skriver han till? Vem ska 'svara'? Vad behöver de 'lof' [= tillstånd] till?"
+      "phrases": [
+        "fru von Sydow",
+        "med några ord",
+        "svara mig",
+        "få lof",
+        "öppet inför verlden erkänna",
+        "hålla af hvarandra"
+      ],
+      "other_feedback": {
+        "hålla af hvarandra": "De älskar redan varandra. Det de saknar är tillåtelse att visa det öppet.",
+        "svara mig": "Det är bra sett att han vill ha ett svar. Men vem ska svara, och på vad?",
+        "tacksam": "Han är artig, men ordet visar inte vem som bestämmer."
+      },
+      "missing_feedback": "Läs meningen igen. Vem är det som ska svara? Och vad vill Albert och Elisabeth kunna göra ”öppet”?"
     },
-    
     "step2": {
-      "title": "Steg 2: Osäkerhet och ekonomi",
-      "instruction": "Albert erkänner att något hindrar dem från att gifta sig direkt. Vad är problemet? Klicka på orden.",
-      "hint": "Leta efter 'osäkerheten', 'framtid', 'anstå' och liknande ord.",
-      "text_highlight": "Jag har talat med henne derom och då jag nu vet att äfven hon älskar mig, inser jag omöjligheten af att kunna sammanträffa med henne utan såsom hennes trolofvade, fastän jag nog inser att osäkerheten beträffande min framtid gjort det önskvärdt att en förklaring oss emellan ännu någon tid fått anstå.",
-      "correct_words": ["omöjligheten", "osäkerheten", "framtid", "önskvärdt", "anstå"],
+      "title": "Steg 2: Varför tvekar Albert?",
+      "instruction": "Vad är det som oroar Albert? Och var skriver han att de kanske borde ha väntat?",
+      "hint": "Det första svaret handlar om något som inte har hänt än. Det andra står allra sist i meningen.",
+      "word_help": "Gammal svenska: ”beträffande” betyder när det gäller. ”Önskvärdt” betyder önskvärt, det bästa. ”Anstå” betyder vänta. ”En förklaring oss emellan” betyder att de berättar för varandra vad de känner.",
+      "text_highlight": "[...] jag nog inser att osäkerheten beträffande min framtid gjort det önskvärdt att en förklaring oss emellan ännu någon tid fått anstå.",
+      "correct_words": [
+        "osäkerheten beträffande min framtid",
+        "ännu någon tid fått anstå"
+      ],
+      "success_threshold": 2,
+      "feedback": {
+        "osäkerheten beträffande min framtid": "Rätt! Han vet inte hur framtiden blir. Han skriver inte varför. Kanske handlar det om arbete och pengar, men det är vår tolkning.",
+        "ännu någon tid fått anstå": "Rätt! ”Anstå” betyder vänta. Han medger att de kanske borde ha väntat ett tag till."
+      },
+      "phrases": [
+        "osäkerheten beträffande min framtid",
+        "det önskvärdt",
+        "en förklaring oss emellan",
+        "ännu någon tid fått anstå"
+      ],
+      "other_feedback": {
+        "en förklaring oss emellan": "Det är detta de borde ha väntat med, att berätta för varandra vad de känner. Men var står det att de borde vänta?",
+        "det önskvärdt": "Du är nära. Han skriver att något hade varit bäst. Vad?"
+      },
+      "missing_feedback": "Det finns två svar. Vad är osäkert? Och vad betyder orden sist i meningen?"
+    },
+    "step3": {
+      "title": "Steg 3: Hur försöker han få ett ja?",
+      "instruction": "Albert är mycket artig och ödmjuk mot familjen. Var i texten märks det?",
+      "hint": "Leta efter var han tackar, var han visar respekt och var han säger att familjen är något fint att få tillhöra.",
+      "text_highlight": "Redan förut är jag af tacksamhet och tillgifvenhet fästad vid Elisabeths familj och kunde jag nu få den lyckan att blifva medlem af densamma, skall jag med Elisabeths hjelp försöka att göra mig värdig en sådan heder. [...] Med vördnad och tillgifvenhet",
+      "correct_words": [
+        "tacksamhet och tillgifvenhet",
+        "den lyckan",
+        "göra mig värdig",
+        "en sådan heder",
+        "Med vördnad och tillgifvenhet"
+      ],
       "success_threshold": 3,
       "feedback": {
-        "omöjligheten": "Bra! Han inser att det är omöjligt att träffas utan trolovning.",
-        "osäkerheten": "Perfekt! Hans framtid är osäker.",
-        "framtid": "Hans ekonomiska framtid är problemet.",
-        "önskvärdt": "Han erkänner att det vore bättre att vänta.",
-        "anstå": "Trolovningen borde 'anstå' [= skjutas upp] pga ekonomin."
+        "tacksamhet och tillgifvenhet": "Rätt! Han tackar familjen och visar att han tycker om den.",
+        "den lyckan": "Rätt! Han beskriver det som en lycka att få tillhöra familjen.",
+        "göra mig värdig": "Rätt! Han menar att han måste förtjäna sin plats.",
+        "en sådan heder": "Rätt! Han ser det som en ära att få bli en del av familjen.",
+        "Med vördnad och tillgifvenhet": "Rätt! ”Vördnad” betyder djup respekt."
       },
-      "missing_feedback": "Vad säger han om sin 'framtid'? Varför är det 'osäkert'? Vad borde 'anstå' [= skjutas upp]?"
-    },
-    
-    "step3": {
-      "title": "Steg 3: Ödmjukhet och sociala koder",
-      "instruction": "Albert visar extrem ödmjukhet och respekt. Vilka ord använder han? Klicka på dem.",
-      "hint": "Leta efter 'vördnad', 'heder', 'värdig', 'tacksam', 'tillgifvenhet'.",
-      "text_highlight": "Redan förut är jag af tacksamhet och tillgifvenhet fästad vid Elisabeths familj och kunde jag nu få den lyckan att blifva medlem af densamma, skall jag med Elisabeths hjelp försöka att göra mig värdig en sådan heder. [...] Med vördnad och tillgifvenhet\nA Munck af Rosenschöld",
-      "correct_words": ["tacksamhet", "tillgifvenhet", "lyckan", "värdig", "heder", "vördnad"],
-      "success_threshold": 4,
-      "feedback": {
-        "tacksamhet": "Han visar tacksamhet mot familjen.",
-        "tillgifvenhet": "Han är 'tillgiven' familjen.",
-        "lyckan": "Det skulle vara en 'lycka' att få bli del av familjen.",
-        "värdig": "Han ska försöka 'göra sig värdig' [= bevisa att han förtjänar det].",
-        "heder": "Att gifta sig med Elisabeth är en 'heder' [= stor ära].",
-        "vördnad": "Han avslutar med 'vördnad' - djup respekt."
+      "word_help": "Gammal svenska: ”tillgifvenhet” betyder att man tycker mycket om någon. ”Densamma” syftar på familjen. ”Vördnad” betyder djup respekt.",
+      "phrases": [
+        "tacksamhet och tillgifvenhet",
+        "fästad vid",
+        "Elisabeths familj",
+        "den lyckan",
+        "blifva medlem af densamma",
+        "med Elisabeths hjelp",
+        "göra mig värdig",
+        "en sådan heder",
+        "Med vördnad och tillgifvenhet"
+      ],
+      "other_feedback": {
+        "blifva medlem af densamma": "Det är detta han hoppas på. Men vilket ord visar hur han ser på det?",
+        "fästad vid": "Det visar att han tycker om familjen. Vilka ord visar det ännu tydligare?"
       },
-      "missing_feedback": "Leta efter ord som visar att han är ödmjuk och respektfull - hur beskriver han att bli del av familjen?"
+      "missing_feedback": "Titta på vad han kallar det att få bli medlem av familjen, och på hur han avslutar brevet."
     }
   },
-  
   "level2": {
-    "title": "Nivå 2: Analys av genusrelationer och sociala strukturer 1896",
-    "instruction": "Analysera maktförhållanden och sociala koder i friarbrevet.",
+    "title": "Nivå 2: Vem har makten i brevet?",
+    "instruction": "Läs hela brevet. Svara sedan på fyra frågor. Dina svar blir till sist en sammanhängande analys, så skriv i hela meningar.",
     "source_text": "Fru von Sydow\nDet har säkert icke undgått fru von Sydow, att jag visat Elisabeth mera uppmärksamhet än som äfven en långvarig bekantskap kan förklara. Jag är djupt fästad vid henne och min högsta önskan här på jorden är att få henne till hustru. Jag har talat med henne derom och då jag nu vet att äfven hon älskar mig, inser jag omöjligheten af att kunna sammanträffa med henne utan såsom hennes trolofvade, fastän jag nog inser att osäkerheten beträffande min framtid gjort det önskvärdt att en förklaring oss emellan ännu någon tid fått anstå. Redan förut är jag af tacksamhet och tillgifvenhet fästad vid Elisabeths familj och kunde jag nu få den lyckan att blifva medlem af densamma, skall jag med Elisabeths hjelp försöka att göra mig värdig en sådan heder. Jag vore tacksam, om fru von Sydow med några ord ville svara mig, om vi få lof att öppet inför verlden erkänna, att vi hålla af hvarandra.\nMed vördnad och tillgifvenhet\nA Munck af Rosenschöld\nCarlshamn den 15 december 1896.",
-    
     "template": {
       "step1": {
-        "question": "Varför skriver Albert till Elisabeths mamma istället för direkt till Elisabeth?",
+        "question": "Albert har redan talat med Elisabeth, och hon älskar honom. Varför skriver han ändå till hennes mamma?",
         "type": "dropdown",
         "options": [
-          { 
-            "text": "För att Elisabeth inte kan läsa", 
-            "correct": false, 
-            "feedback": "Nej, han skriver faktiskt att han redan 'talat med henne' och att 'äfven hon älskar mig'. Hon kan både läsa och har redan sagt ja!" 
+          {
+            "text": "han inte vet vad Elisabeth känner",
+            "correct": false,
+            "feedback": "Nej, han skriver att ”äfven hon älskar mig”. Han vet redan vad hon känner."
           },
-          { 
-            "text": "För att mamman hade juridisk och social makt över dotterns giftermål", 
-            "correct": true, 
-            "feedback": "Rätt! I 1800-talets överklass krävdes föräldrarnas godkännande. Kvinnor hade begränsad juridisk rättskapacitet - de behövde målsmans tillstånd för att gifta sig." 
+          {
+            "text": "familjens godkännande var viktigt enligt tidens sociala regler",
+            "correct": true,
+            "feedback": "Rätt! Han ber om ”lof”. Var det lagen som krävde det, eller var det en tradition? Det undersöker du i nivå 3."
           },
-          { 
-            "text": "För att Elisabeth inte ville gifta sig", 
-            "correct": false, 
-            "feedback": "Nej, han skriver att 'äfven hon älskar mig'. Problemet är inte Elisabeths vilja, utan sociala och ekonomiska koder." 
+          {
+            "text": "han vill låna pengar av familjen",
+            "correct": false,
+            "feedback": "Nej, han ber inte om pengar. Titta på vad han vill ha svar på i slutet av brevet."
           }
         ],
         "template_output": "Albert skriver till mamman eftersom [VALT SVAR]."
       },
-      
       "step2": {
-        "question": "Vilket ekonomiskt problem nämner Albert? Citera med EGNA ORD vad han säger om sin 'framtid'.",
+        "question": "Vad skriver Albert om sin framtid, och varför är det ett problem? Förklara med egna ord.",
         "type": "text_input",
         "min_length": 20,
-        "required_keywords": ["osäker", "framtid", "ekonomi", "vänta", "anstå", "hindrar"],
-        "min_keywords_match": 2,
-        "example": "Han erkänner att 'osäkerheten beträffande min framtid' gör att trolovningen borde 'anstå' (skjutas upp), dvs. hans ekonomi är inte säker ännu.",
+        "help_text": "Titta på orden ”osäkerheten beträffande min framtid”. Brevet säger inte varför framtiden är osäker. Om du gissar, skriv ”kanske” eller ”troligen”.",
+        "template_guide": "Du kan börja så här:\nAlbert skriver att hans framtid ...",
+        "required_keywords": [
+          "osäker",
+          "framtid",
+          "vänta",
+          "anstå",
+          "ekonomi",
+          "pengar",
+          "råd",
+          "arbete",
+          "jobb",
+          "försörj"
+        ],
+        "min_keywords_match": 1,
         "feedback": {
-          "has_keyword": "Bra! Du förstår att hans osäkra ekonomiska framtid är hindret.",
-          "too_vague": "Leta efter vad han säger om 'osäkerheten beträffande min framtid' - vad betyder det?"
-        },
-        "template_output": "Hans ekonomiska problem är att [ELEVENS FÖRKLARING]."
+          "has_keyword": "Bra! Du har sett att framtiden är osäker.",
+          "too_vague": "Läs meningen med ”osäkerheten beträffande min framtid”. Vad är det Albert inte vet säkert?",
+          "too_short": "Utveckla lite till. Skriv en hel mening."
+        }
       },
-      
       "step3": {
-  "question": "Albert och Elisabeth älskar redan varandra. Men vad kan de INTE göra utan mammans tillstånd? Använd citatet 'lof att öppet inför verlden erkänna'.",
-  "type": "text_input",
-  "min_length": 30,
-  "placeholder": "Utan mammans tillstånd kan de inte...",
-  "template_guide": "Använd denna mening:\nUtan mammans tillstånd kan de inte [FÖRKLARA VAD].",
-  "required_keywords": ["öppet", "visa", "erkänna", "världen", "offentligt", "lof", "tillstånd"],
-  "min_keywords_match": 2,
-  "feedback": {
-    "has_keyword": "Perfekt! Du förstår att de inte kan visa sitt förhållande offentligt.",
-    "too_vague": "Läs citatet igen: 'lof att öppet inför verlden erkänna'. Vad betyder 'öppet inför verlden'? Vad kan de inte göra utan tillstånd?"
-  },
-  "template_output": "Utan mammans tillstånd kan de inte [ELEVENS FÖRKLARING]."
-},
-      
+        "question": "Vad är det Albert och Elisabeth vill få lov att göra?",
+        "type": "text_input",
+        "min_length": 20,
+        "help_text": "Svaret finns i brevets sista mening: ”lof att öppet inför verlden erkänna, att vi hålla af hvarandra”.",
+        "template_guide": "Du kan börja så här:\nUtan mammans tillåtelse kan de inte ...",
+        "required_keywords": [
+          "öppet",
+          "öppen",
+          "visa",
+          "erkänna",
+          "världen",
+          "verlden",
+          "offentlig",
+          "berätta",
+          "andra",
+          "alla",
+          "förlova",
+          "trolova",
+          "tillsammans",
+          "par",
+          "hemlig",
+          "gift"
+        ],
+        "min_keywords_match": 1,
+        "feedback": {
+          "has_keyword": "Bra! De älskar varandra redan, men de kan inte visa det för andra.",
+          "too_vague": "Läs brevets sista mening igen. Vad vill de kunna göra ”öppet inför verlden”?",
+          "too_short": "Utveckla lite till. Skriv en hel mening."
+        }
+      },
       "step4": {
-        "question": "Ge ETT exempel på ödmjukt/underdånigt språkbruk som Albert använder när han talar om familjen.",
+        "question": "Hur visar Albert att han är ödmjuk mot familjen? Ge ett exempel från brevet.",
         "type": "text_input",
         "min_length": 15,
-        "required_keywords": ["lyckan", "heder", "värdig", "vördnad", "tacksamhet", "tillgifvenhet"],
+        "template_guide": "Du kan börja så här:\nAlbert visar att han är ödmjuk när han skriver ”...”",
+        "required_keywords": [
+          "lycka",
+          "heder",
+          "värdig",
+          "vördnad",
+          "tacksam",
+          "tillgifvenhet",
+          "tillgivenhet"
+        ],
         "min_keywords_match": 1,
-        "example": "Han kallar det för 'den lyckan att blifva medlem' av familjen och att han ska 'göra mig värdig en sådan heder'.",
         "feedback": {
-          "has_example": "Perfekt! Du visar hur extremt ödmjuk han är.",
-          "no_example": "Leta efter ord som 'lyckan', 'värdig', 'heder', 'vördnad' - hur beskriver han att få bli del av familjen?"
-        },
-        "template_output": "Till exempel [ELEVENS EXEMPEL]."
+          "has_keyword": "Bra! Du har hittat ett tydligt exempel.",
+          "too_vague": "Ta med ett av Alberts egna ord. Hur beskriver han att få bli medlem av familjen?",
+          "too_short": "Utveckla lite till. Skriv en hel mening."
+        }
       },
-      
       "final_assembly": {
-        "template": "Albert skriver till mamman eftersom [STEG1]. Hans ekonomiska problem är att [STEG2]. Utan mammans tillstånd kan de inte [STEG3]. Till exempel [STEG4].",
+        "template": "Albert skriver till mamman eftersom [STEG1]. [STEG2] [STEG3] [STEG4]",
         "evaluation": {
-          "4_parts": "Utmärkt! Du har byggt en komplett analys: förklarat maktstrukturen, identifierat det ekonomiska hindret, visat vad de inte får göra utan tillstånd, och gett exempel på det ödmjuka språkbruket."
+          "4_parts": "Bra! Du har förklarat varför Albert skriver till mamman, vad som oroar honom, vad paret vill få lov att göra och hur han uttrycker sig."
         }
       }
     }
   },
-  
   "level3": {
-    "title": "Nivå 3: Källjämförelse - Lag vs Verklighet 1734-1896",
-    "instruction": "Jämför hur lagen förändrades 1872, men praktiken fortsatte ändå 1896. Använd alla tre källorna i din analys.",
-    
+    "title": "Nivå 3: Lagen och verkligheten",
+    "instruction": "Lagen ändrades 1872. Ändå ber Albert om lov 1896. Läs de tre källorna och fundera på varför. Under varje källa finns en sammanfattning på modern svenska.",
     "source_comparison": {
       "source_a": {
         "title": "Giftermålsbalken 2§",
@@ -155,7 +228,6 @@
         "text": "Fader är sine dotters giftoman [= förmyndare vid giftermål], och moder må ther til råd gifwa [= modern får ge råd]. Är fader död; tå [= då] är moder med skyldasta fränders [= närmaste släktingars] råd. Lefwer ej fader, eller moder; ware tå then [= då ska den vara], som fader munteliga [= muntligt], eller skrifteliga [= skriftligt], eller moder med nästa fränders råd, til giftoman nämndt hafwer [= utsett till förmyndare].",
         "summary": "📌 Sammanfattning: Fadren hade juridisk makt över döttrars giftermål. Om han var död, tog modern över tillsammans med släktingar. Dottern kunde INTE gifta sig utan tillstånd."
       },
-      
       "source_b": {
         "title": "Lagändring - Upphävande av giftomannarätten",
         "type": "Juridisk primärkälla",
@@ -164,7 +236,6 @@
         "text": "Med ändring af hvad i lag finnes stadgadt [= vad som står i lagen] angående giftomans inseende öfver mö [= förmyndares tillsyn över ogift kvinna] samt om faders och moders rätt att hindra dotters giftermål och att göra henne arflös [= ta bort arvsrätt], förordnas som följer [= bestäms följande]:\n1 §. Mö, som myndig är, stånde ej under giftoman [= Ogift kvinna som är myndig står inte under förmyndare].",
         "summary": "📌 Sammanfattning: Från 1872 kunde myndiga kvinnor gifta sig UTAN föräldrarnas tillstånd. Lagen ändrades och kvinnor blev juridiskt fria att välja själva!"
       },
-      
       "source_c": {
         "title": "Munck af Rosenschöld - Friarbrev",
         "type": "Privat brev / Primärkälla",
@@ -174,77 +245,99 @@
         "summary": "📌 Sammanfattning: 24 år EFTER lagändringen ber Munck fortfarande mamman om tillstånd - trots att Elisabeth juridiskt kunde säga ja själv! Praktiken fortsatte trots lagändringen."
       }
     },
-    
     "task": {
-      "question": "Varför ber Munck mamman om lov 1896, när lagen sedan 1872 sa att Elisabeth kunde bestämma själv? Förklara gapet mellan lag och verklighet.",
+      "question": "Varför ber Albert mamman om lov 1896, när lagen inte längre krävde det av myndiga kvinnor?",
       "type": "free_text",
-      "min_words": 80,
-      
-      "template_guide": "1734 års lag sa att [DIN TOLKNING AV KÄLLA A].\n1872 ändrades lagen så att [DIN TOLKNING AV KÄLLA B].\nMEN 1896, 24 år senare, [DIN TOLKNING AV KÄLLA C].\nDetta visar att [FÖRKLARING AV GAPET MELLAN LAG OCH PRAKTIK].",
-      
-      "helper_text": "💡 Använd ord som: juridisk, praktik, tradition, överklass, heder, anseende, sociala normer, långsammare, förändring",
-      
-      "placeholder": "1734 års lag sa att fadren var 'giftoman' och dottern kunde inte gifta sig utan tillstånd...\n1872 upphävdes detta, så myndiga kvinnor blev juridiskt fria...\nMEN 1896 ber Munck ändå mamman om lov...\nDetta visar att...",
-      
+      "min_words": 50,
+      "template_guide": "1734 sa lagen att ...\n1872 ändrades lagen så att ...\nÄndå ber Albert om lov 1896. Det kan bero på att ...\nDet visar att lagen och verkligheten ...",
+      "helper_text": "Skriv en eller två meningar om varje årtal. Det viktigaste är din egen förklaring på slutet.",
+      "placeholder": "1734 sa lagen att...",
       "evaluation": {
         "required_concepts": [
           {
-            "concept_name": "Identifierar 1734 års system",
-            "keywords": ["giftoman", "fader", "förmyndare", "tillstånd", "under", "makt", "1734"],
-            "min_keywords_match": 2,
+            "concept_name": "Vad lagen sa 1734",
+            "keywords": [
+              "1734",
+              "giftoman",
+              "förmyndare"
+            ],
+            "min_keywords_match": 1,
             "points": 1,
             "feedback": "✅ Bra! Du identifierar det gamla systemet från 1734."
           },
           {
-            "concept_name": "Förstår lagändringen 1872",
-            "keywords": ["1872", "upphävdes", "ändrades", "myndiga", "fria", "inte längre", "rätt"],
-            "min_keywords_match": 2,
+            "concept_name": "Vad som ändrades 1872",
+            "keywords": [
+              "1872",
+              "upphäv",
+              "avskaffa",
+              "behövde inte längre",
+              "krävdes inte längre"
+            ],
+            "min_keywords_match": 1,
             "points": 1,
             "feedback": "✅ Utmärkt! Du förstår att lagen ändrades 1872."
           },
           {
-            "concept_name": "Ser motsägelsen 1896",
-            "keywords": ["ändå", "trots", "fortfarande", "mamman", "24 år", "1896", "praktiken"],
-            "min_keywords_match": 2,
+            "concept_name": "Att Albert ändå ber om lov",
+            "keywords": [
+              "ändå",
+              "trots",
+              "fortfarande",
+              "1896"
+            ],
+            "min_keywords_match": 1,
             "points": 1,
             "feedback": "✅ Perfekt! Du ser att Munck beter sig som om gamla lagen fortfarande gäller."
           },
           {
-            "concept_name": "Förklarar gapet lag vs verklighet",
-            "keywords": ["tradition", "normer", "överklass", "långsamt", "socialt", "heder", "anseende", "sed", "praktik"],
-            "min_keywords_match": 2,
+            "concept_name": "Varför lagen och verkligheten skiljer sig åt",
+            "keywords": [
+              "tradition",
+              "norm",
+              "överklass",
+              "långsam",
+              "heder",
+              "anseende",
+              "sed",
+              "vana",
+              "vanligt",
+              "förvänta",
+              "respekt",
+              "artig",
+              "rykte",
+              "skandal",
+              "opassande",
+              "fint",
+              "familj"
+            ],
+            "min_keywords_match": 1,
             "points": 1,
-            "feedback": "✅ Excellent! Du förklarar VARFÖR det finns ett gap mellan lag och verklighet."
+            "feedback": "✅ Bra! Du förklarar varför lagen och verkligheten inte följs åt."
           }
         ],
-        
         "min_concepts_match": 3,
-        
         "feedback_levels": {
-          "1": "Du har börjat bra! För att nå C-nivå: Använd mallen och beskriv alla tre tidpunkterna (1734, 1872, 1896). Förklara varför Munck ber om lov trots att lagen ändrades.",
-          "2": "Bra start! Du har identifierat några delar. För C-nivå: Förklara tydligare VARFÖR det finns ett gap mellan lagändringen 1872 och praktiken 1896. Vad spelade större roll än lagen?",
-          "3": "Mycket bra! Du ser tidslinjen och gapet. För A-nivå: Utveckla mer specifikt om VARFÖR överklassen höll hårdare på traditionerna (heder, anseende, sociala koder).",
-          "4": "Utmärkt källkritisk analys! Du visar tydligt hur juridiska förändringar (1872) inte automatiskt förändrade sociala praktiker i överklassen. Du använder tidslinje och identifierar 24-årsgapet mellan lag och praktik. Detta är A-nivå källkritik!"
+          "0": "Börja med de tre årtalen. Vad sa lagen 1734? Vad ändrades 1872? Vad gör Albert 1896?",
+          "1": "Du har börjat bra! Ta med alla tre årtalen: 1734, 1872 och 1896.",
+          "2": "Bra start! Se vad som saknas i listan här under, och lägg till det.",
+          "3": "Mycket bra! Vill du gå längre kan du lägga till det som saknas, eller förklara mer om varför traditioner lever kvar när lagar ändras.",
+          "4": "Utmärkt analys! Du använder alla tre källorna och förklarar varför en ny lag inte genast ändrar hur människor gör."
         }
       },
-      
       "hints": [
         "Tips 1: TIDSLINJE är nyckeln! 1734 → Giftoman krävs enligt lag. 1872 → Giftoman avskaffas juridiskt. 1896 → Munck ber ändå om lov. Vad händer på de 24 åren mellan 1872 och 1896? Varför fortsätter praktiken?",
         "Tips 2: Tänk på VARFÖR Munck ändå ber mamman, trots att det inte längre krävs enligt lag: Rädsla för skandal? Överklassens traditioner? Respekt för familjen? Han nämner ju 'heder' och 'verlden' (världen) - vad säger det?",
         "Tips 3: Källkritisk insikt - detta visar att LAG och VERKLIGHET inte är samma sak. Juridiska rättigheter ≠ Faktisk frihet. Särskilt i överklassen där 'sed' och 'anseende' var viktigare än vad lagen sa. Sociala normer förändras långsammare än lagar!"
       ],
-      
       "model_answer": {
         "text": "1734 års lag sa att fadren var döttrars 'giftoman' (förmyndare) och att modern fick ge råd - alltså hade föräldrarna juridisk makt över döttrars giftermål. Dottern kunde inte gifta sig utan faderns tillstånd.\n\n1872 ändrades lagen så att 'Mö, som myndig är, stånde ej under giftoman' - juridiskt kunde alltså Elisabeth bestämma själv om sitt giftermål från och med 1872. Hon behövde inte längre mammans tillstånd enligt lagen.\n\nMEN 1896, hela 24 år senare, ber Munck ändå fru von Sydow om 'lof att öppet inför verlden erkänna' sin kärlek till Elisabeth. Han skriver till mamman, inte till Elisabeth själv - precis som om 1734 års lag fortfarande gällde.\n\nDetta visar att juridiska lagändringar inte automatiskt förändrar sociala praktiker, särskilt inte i överklassen där 'heder' och 'anseende' var avgörande. Trots att Elisabeth juridiskt hade rätt att säga ja själv, skulle det anses opassande och skandalöst att gifta sig utan moderns välsignelse. Lagen hade förändrats, men traditionerna och de sociala normerna levde kvar. I överklass-Sverige 1896 var det viktigare att följa seden än att följa lagen.",
-        
         "analysis": "Detta svar visar A-nivå eftersom det: ✅ Använder alla tre källor i kronologisk ordning, ✅ Identifierar 24-årsgapet mellan lag (1872) och praktik (1896), ✅ Förklarar VARFÖR gapet finns (tradition, heder, överklass, sociala normer viktigare än lag), ✅ Drar källkritisk slutsats om skillnaden mellan juridik och verklighet, ✅ Använder korrekt terminologi (juridisk, praktik, sed, normer)."
       }
     }
   },
-  
   "metadata": {
     "historical_context": "1896 var Sverige fortfarande djupt patriarkalt. Kvinnor fick inte rösta (det kom 1921), gifta kvinnor blev myndiga först 1921, och fram till 1874 fick inte kvinnor ens studera vid universitet. Friarbrevsritualerna var särskilt strikta i överklassen där 'heder' och 'anseende' var avgörande.",
-    
     "source_credibility": {
       "strengths": [
         "Primärkälla - autentiskt dokument från 1896",
@@ -258,7 +351,6 @@
         "Formellt språk - kan dölja verkliga känslor bakom artighet"
       ]
     },
-    
     "pedagogical_focus": [
       "Genushistoria - maktstrukturer mellan könen",
       "Källkritik - primärkällors värde och begränsningar",

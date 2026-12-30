@@ -36,7 +36,7 @@ function Level1({ data, progress, onComplete }) {
     const isSuccess = foundCorrect.length >= stepData.success_threshold;
     
     // För step 1 och 2 - vanlig feedback
-    if (currentStep < 3) {
+    if (currentStep < 3 || !stepData.adaptive_feedback) {
       const feedbackMessages = foundCorrect.map(word => {
         const correctWord = correctWords.find(c => word.toLowerCase().includes(c.toLowerCase()));
         return {
@@ -52,10 +52,11 @@ function Level1({ data, progress, onComplete }) {
 
       setFeedback({
         isSuccess,
-        foundCorrect: foundCorrect.length,
+        foundCorrect: Math.min(foundCorrect.length, correctWords.length),
         total: correctWords.length,
         messages: feedbackMessages,
         missed: missed,
+        others: selectedWords.filter(w => !foundCorrect.includes(w)),
         missingFeedback: stepData.missing_feedback
       });
     } 
@@ -108,7 +109,7 @@ else {
    // Sätt feedback för step 3
   setFeedback({
     isSuccess,
-    foundCorrect: foundCorrect.length,
+    foundCorrect: Math.min(foundCorrect.length, correctWords.length),
     total: correctWords.length,
     adaptiveMessage: adaptiveMessage
   });
@@ -144,27 +145,42 @@ else {
     setShowAnswers(false);
   };
 
-  const renderClickableText = () => {
-  const words = stepData.text_highlight.split(' ');
-  return words.map((word, index) => {
-    const isSelected = selectedWords.includes(word);
-    return (
+  // Delar upp texten i klickbara bitar. Uttryck i "phrases" hålls ihop som en bit.
+  const getTextParts = () => {
+    const text = stepData.text_highlight;
+    const parts = [];
+    let position = 0;
+
+    while (position < text.length) {
+      const rest = text.slice(position);
+      const phrase = (stepData.phrases || []).find(p => rest.startsWith(p));
+      const afterPhrase = phrase ? rest.slice(phrase.length).match(/^\S*/)[0] : '';
+      const part = phrase ? phrase + afterPhrase : rest.match(/^\S+/)?.[0];
+
+      if (part) parts.push(part);
+      position += part ? part.length : 1;
+    }
+    return parts;
+  };
+
+  // Tar bort punkt och komma när ordet visas utanför texten
+  const cleanWord = (word) => word.replace(/[.,;:!?]+$/, '');
+
+  const renderClickableText = () =>
+    getTextParts().map((part, index) => (
       <React.Fragment key={index}>
         <span
-          onClick={() => handleWordClick(word)}
-          className={`clickable-word ${isSelected ? 'selected' : ''}`}
+          onClick={() => handleWordClick(part)}
+          className={`clickable-word ${selectedWords.includes(part) ? 'selected' : ''}`}
         >
-          {word}
-        </span>
-        {index < words.length - 1 && ' '}
+          {part}
+        </span>{' '}
       </React.Fragment>
-    );
-  });
-};
+    ));
 
   return (
     <div className="space-y-6">
-            {/* Vem, när och varför */}
+      {/* Vem, när och varför */}
       {currentStep === 1 && (
         <p className="text-lg text-slate-700">{data.intro || data.instruction}</p>
       )}
@@ -174,7 +190,10 @@ else {
         <h2 className="text-2xl font-bold text-slate-800">{stepData.title}</h2>
         <p className="mt-2 text-lg text-slate-700">{stepData.instruction}</p>
         <p className="mt-2 text-slate-600">
-          Klicka direkt på orden i texten. Välj minst {stepData.success_threshold} och tryck sedan på ”Kolla mina val”.
+          {stepData.phrases
+            ? 'Klicka i texten. Ord som hör ihop markeras tillsammans. '
+            : 'Klicka direkt på orden i texten. '}
+          Välj minst {stepData.success_threshold} och tryck sedan på ”Kolla mina val”.
         </p>
       </div>
 
@@ -206,7 +225,7 @@ else {
                 key={index}
                 className="px-3 py-1 bg-[#fde68a] text-slate-800 rounded-full text-sm font-medium"
               >
-                {word}
+                {cleanWord(word)}
               </span>
             ))}
           </div>
@@ -228,8 +247,8 @@ else {
             )}
             <h3 className="text-lg font-bold">
               {feedback.isSuccess 
-                ? `Bra jobbat! Du hittade ${feedback.foundCorrect} av ${feedback.total} viktiga ord.`
-                : `Du hittade ${feedback.foundCorrect} av ${feedback.total} ord. Försök igen!`}
+                ? `Bra jobbat! Du hittade ${feedback.foundCorrect} av ${feedback.total}.`
+                : `Du hittade ${feedback.foundCorrect} av ${feedback.total}. Försök igen!`}
             </h3>
           </div>
 
@@ -240,7 +259,7 @@ else {
                 <div key={index} className="flex items-start gap-2 bg-white rounded p-3">
                   <Check className="w-5 h-5 text-[#1a1a2e] flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-slate-800">"{msg.word}"</p>
+                    <p className="font-semibold text-slate-800">”{cleanWord(msg.word)}”</p>
                     <p className="text-sm text-gray-700">{msg.message}</p>
                   </div>
                 </div>
@@ -255,10 +274,37 @@ else {
             </div>
           )}
 
+          {/* Valda ord som inte räknades */}
+          {feedback.others && feedback.others.length > 0 && (
+            <div className="bg-white rounded p-4 mb-4">
+              <p className="font-medium text-slate-800 mb-2">Det här var inte vad vi letade efter:</p>
+              <ul className="space-y-1 text-sm text-gray-700">
+                {feedback.others.map((word, index) => {
+                  const comment = stepData.other_feedback?.[cleanWord(word)];
+                  return (
+                    <li key={index}>”{cleanWord(word)}”{comment && <>. {comment}</>}</li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+
+          {/* Det eleven inte hittade, fast svaret är godkänt */}
+          {feedback.isSuccess && feedback.missed && feedback.missed.length > 0 && (
+            <div className="bg-white rounded p-4">
+              <p className="font-medium text-slate-800 mb-2">Du kunde också ha valt:</p>
+              <ul className="space-y-1 text-sm text-gray-700">
+                {feedback.missed.map((word, index) => (
+                  <li key={index}>”{word}”. {stepData.feedback[word]?.replace(/^[^!.]{1,15}! /, '')}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Missed words */}
           {!feedback.isSuccess && feedback.missed && feedback.missed.length > 0 && (
             <div className="bg-white rounded p-4">
-              <p className="font-medium text-orange-900 mb-2">Du missade dessa viktiga ord:</p>
+              <p className="font-medium text-orange-900 mb-2">Det här missade du:</p>
               <div className="flex flex-wrap gap-2 mb-3">
                 {feedback.missed.map((word, index) => (
                   <span 
@@ -296,18 +342,14 @@ else {
             Här är alla nyckelord markerade i texten. Studera dem och försök igen!
           </p>
           <div className="bg-white rounded-lg p-4">
-            {stepData.text_highlight.split(/(\s+)/).map((word, index) => {
-              const cleanWord = word.trim();
-              const isCorrect = stepData.correct_words.some(correct => 
-                cleanWord.toLowerCase().includes(correct.toLowerCase())
+            {getTextParts().map((part, index) => {
+              const isCorrect = stepData.correct_words.some(correct =>
+                part.toLowerCase().includes(correct.toLowerCase())
               );
               return (
-                <span
-                  key={index}
-                  className={isCorrect ? 'bg-[#fde68a] font-bold px-1 rounded' : ''}
-                >
-                  {word}
-                </span>
+                <React.Fragment key={index}>
+                  <span className={isCorrect ? 'bg-[#fde68a] font-bold px-1 rounded' : ''}>{part}</span>{' '}
+                </React.Fragment>
               );
             })}
           </div>

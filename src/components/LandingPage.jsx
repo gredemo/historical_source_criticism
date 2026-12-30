@@ -44,7 +44,7 @@ export default function LandingPage({ sources, onSelectSource, onShowDashboard, 
           <p style={{ fontSize: '0.9rem', letterSpacing: '3px', textTransform: 'uppercase', color: '#eab308', marginBottom: '0.75rem' }}>
             Gustafs Historia
           </p>
-          <h1 style={{ fontSize: '2.6rem', fontWeight: '700', lineHeight: 1.2, marginBottom: '1.25rem' }}>
+                    <h1 style={{ color: '#fdfbf7', fontSize: '2.6rem', fontWeight: '700', lineHeight: 1.2, marginBottom: '1.25rem' }}>
             Träna källanalys
           </h1>
           <div style={{ width: '60px', height: '3px', background: '#eab308', margin: '0 auto 1.25rem' }} />
@@ -55,6 +55,27 @@ export default function LandingPage({ sources, onSelectSource, onShowDashboard, 
       </header>
 
       <div style={{ maxWidth: '750px', margin: '0 auto', padding: '0 2rem' }}>
+
+                {/* Börja här */}
+        <section style={{ marginTop: '2.5rem', padding: '1.75rem', background: 'white', border: '2px solid #1a1a2e', borderRadius: '8px' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: '700', color: '#1a1a2e', marginBottom: '0.75rem' }}>
+            Ny här? Börja med Idas brev
+          </h2>
+          <p style={{ fontSize: '1.05rem', lineHeight: 1.7, color: '#444', marginBottom: '1.25rem' }}>
+            År 1871 skriver Ida Lindgren hem från Kansas. Du läser en mening ur brevet
+            och klickar på de ord som avslöjar hur hon har det. Appen berättar direkt
+            om du är på rätt spår.
+          </p>
+          <button
+            onClick={() => onSelectSource(getSource('ida_lindgren_kansas_1871'))}
+            className="btn-primary"
+          >
+            Läs Idas brev
+          </button>
+          <p style={{ fontSize: '0.95rem', color: '#666', marginTop: '1rem' }}>
+            Du kan också välja en annan källa längre ner på sidan.
+          </p>
+        </section>
 
         {/* Om appen */}
         <section style={{ padding: '3rem 0 2rem' }}>

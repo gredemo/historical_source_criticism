@@ -4,11 +4,13 @@
   "type": "primary_source",
   "full_text": "Amerika kan vara bra i många avseenden, men visst ej att hava tjänare. Ty om de äro aldrig så bra i Sverige – så fort de komma på Amerikas fria jord, bli de långt ifrån bra, utan vilja vara herrar och damer själva och vilja snarare passas upp än passa. [...] Händerna vilja ej rätt vänja sig vid dessa arbeten, utan äro än rosor, än kardborrar, men aldrig sammetslena liljor. [...] Häromkvällen... knackade det på dörren... kommo parvis in ej mindre än 20 personer. De kallade detta för 'surprise party'.",
   "level1": {
+    "intro": "Ida Lindgren har lämnat Sverige och bosatt sig i Kansas i USA. År 1871 skriver hon hem till sin syster om sitt nya liv.",
     "instruction": "Vi ska undersöka Idas nya liv i Amerika. Hitta orden som beskriver arbetet och de sociala förändringarna.",
     "step1": {
       "title": "Steg 1: Det hårda arbetet",
       "instruction": "Ida skriver om hur hennes händer förändrats av allt arbete. Klicka på de ord hon använder för att beskriva sina händer nu.",
       "hint": "Leta efter växter som sticks eller är röda: 'rosor', 'kardborrar'.",
+      "word_help": "Gammal svenska: ”äro” betyder är. ”Än rosor, än kardborrar” betyder ibland rosor, ibland kardborrar.",
       "text_highlight": "Och händerna vilja ej rätt vänja sig vid dessa arbeten, utan äro än rosor, än kardborrar, men aldrig sammetslena liljor.",
       "correct_words": [
         "rosor",

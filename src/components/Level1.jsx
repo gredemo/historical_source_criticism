@@ -164,34 +164,37 @@ else {
 
   return (
     <div className="space-y-6">
-      {/* Title */}
+            {/* Vem, när och varför */}
+      {currentStep === 1 && (
+        <p className="text-lg text-slate-700">{data.intro || data.instruction}</p>
+      )}
+
+      {/* Uppgiften */}
       <div>
         <h2 className="text-2xl font-bold text-slate-800">{stepData.title}</h2>
-        <p className="mt-2 text-slate-600">{stepData.instruction}</p>
-        {stepData.hint && (
-          <div className="mt-3 flex items-start gap-2 bg-blue-50 border border-blue-200 rounded-lg p-3">
-            <AlertCircle className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-blue-900"><strong>Tips:</strong> {stepData.hint}</p>
-          </div>
-        )}
-      </div>
-
-      {/* Visual hint */}
-      <div className="bg-[#fefce8] border-l-4 border-[#eab308] p-4">
-        <p className="text-sm text-slate-800">
-          <strong>💡 Så här gör du:</strong> Klicka på ord i texten nedan. Orden du klickar på markeras. När du hittat minst {stepData.success_threshold} ord, klicka "Kolla mina val".
+        <p className="mt-2 text-lg text-slate-700">{stepData.instruction}</p>
+        <p className="mt-2 text-slate-600">
+          Klicka direkt på orden i texten. Välj minst {stepData.success_threshold} och tryck sedan på ”Kolla mina val”.
         </p>
       </div>
 
       {/* Källtext */}
-<div>
-  <span className="source-text-label">📄 KÄLLTEXT: {stepData.title}</span>
-  <div className="source-text-box">
-    <p>
-      {renderClickableText()}
-    </p>
-  </div>
-</div>
+      <div className="source-text-box">
+        <p>{renderClickableText()}</p>
+      </div>
+
+      {/* Ordförklaringar */}
+      {stepData.word_help && (
+        <p className="text-sm text-slate-600">{stepData.word_help}</p>
+      )}
+
+      {/* Tips som öppnas vid behov */}
+      {stepData.hint && (
+        <details key={currentStep} className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+          <summary className="cursor-pointer font-medium text-blue-900">Behöver du ett tips?</summary>
+          <p className="mt-2 text-blue-900">{stepData.hint}</p>
+        </details>
+      )}
 
       {/* Selected words */}
       {selectedWords.length > 0 && (

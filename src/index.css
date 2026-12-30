@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 body {
   margin: 0;
   font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
@@ -260,4 +264,26 @@ button:not(:disabled):hover {
 
 textarea, select, input {
   color: #1f2937;
+}
+
+.clickable-word {
+  text-decoration: underline dotted #b8a77a;
+  text-underline-offset: 6px;
+}
+
+button:disabled {
+  color: #4b5563 !important;
+  opacity: 1;
+}
+
+.exercise-header {
+  gap: 24px;
+}
+
+@media (max-width: 640px) {
+  .page-container { padding: 12px; }
+  .exercise-header { padding: 12px 16px; }
+  .exercise-content { padding: 0; }
+  .exercise-box { padding: 20px; }
+  .progress-tracker { padding: 16px 0; gap: 10px; }
 }

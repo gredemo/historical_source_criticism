@@ -53,6 +53,11 @@ function App() {
     localStorage.setItem('kallanalys_progress_v2', JSON.stringify(allProgress));
   }, [allProgress]);
 
+  // Hoppar till toppen av sidan när eleven går vidare
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [selectedSource, currentLevel, allProgress]);
+  
   // Öppnar en källa där eleven slutade sist
   const openSource = (source) => {
     const saved = allProgress[source.id] || startProgress;
@@ -163,6 +168,7 @@ function App() {
             <Level3 
               data={selectedSource.level3}
               onComplete={() => unlockNext('level3')}
+                            onBackToMenu={() => setSelectedSource(null)}
             />
           )}
         </div>

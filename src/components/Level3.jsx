@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Check, X, AlertCircle, Lightbulb, BookOpen } from 'lucide-react';
 import { trackLevelStarted, trackLevelCompleted } from '../analytics';
 
-export default function Level3({ data, onComplete }) {
+export default function Level3({ data, onComplete, onBackToMenu }) {
+  const [isDone, setIsDone] = useState(false);
   const [studentText, setStudentText] = useState('');
   const [feedback, setFeedback] = useState(null);
   const [showHints, setShowHints] = useState(false);
@@ -50,7 +51,13 @@ export default function Level3({ data, onComplete }) {
     });
   }
 
-    const feedbackLevel = evaluation.feedback_levels[totalPoints.toString()] || evaluation.feedback_levels.needs_improvement;
+        // Välj omdöme efter hur många begrepp eleven fick med
+    const levels = evaluation.feedback_levels;
+    const isSuccess = totalPoints >= (evaluation.min_concepts_match || 3);
+    let levelName = 'needs_improvement';
+    if (isSuccess) levelName = 'good';
+    if (totalPoints === evaluation.required_concepts.length) levelName = 'excellent';
+    const feedbackLevel = levels[totalPoints] || levels[levelName] || levels[1];
 
     setFeedback({
       points: totalPoints,
@@ -58,7 +65,7 @@ export default function Level3({ data, onComplete }) {
       foundConcepts,
       antiPatternWarnings,
       feedbackLevel,
-      isSuccess: totalPoints >= (evaluation.min_concepts_match || 3)
+      isSuccess
     });
 
     setAttempts(attempts + 1);
@@ -88,6 +95,34 @@ export default function Level3({ data, onComplete }) {
     { bg: 'bg-[#fefce8]', border: 'border-[#eab308]', title: 'text-slate-800' }
   ];
 
+    // Slutsidan när hela källan är klar
+  if (isDone) {
+    return (
+      <div className="space-y-6">
+        <h2 className="text-2xl font-bold text-slate-800">Bra jobbat, du är klar med källan!</h2>
+        <p className="text-lg text-slate-700">
+          Du har hittat nyckelorden, byggt en egen analys och jämfört källan med andra texter.
+          Så arbetar historiker när de prövar vad en källa kan berätta.
+        </p>
+
+        <div className="bg-[#fefce8] border border-[#eab308] rounded-lg p-5">
+          <h3 className="font-bold text-slate-800 mb-2">Din jämförelse</h3>
+          <p className="text-gray-800 whitespace-pre-line">{studentText}</p>
+        </div>
+
+        {data.task.model_answer && (
+          <details className="bg-blue-50 border border-blue-200 rounded-lg p-5">
+            <summary className="cursor-pointer font-medium text-blue-900">Jämför med ett exempelsvar</summary>
+            <p className="mt-3 text-gray-800 whitespace-pre-line">{data.task.model_answer.text}</p>
+          </details>
+        )}
+
+        <button onClick={onBackToMenu} className="btn-primary">
+          Välj en ny källa
+        </button>
+      </div>
+    );
+  }
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -334,10 +369,11 @@ export default function Level3({ data, onComplete }) {
             onClick={() => {
               trackLevelCompleted(3, null, attempts, true);
               onComplete();
+              setIsDone(true);
             }}
             className="px-6 py-3 bg-[#1a1a2e] text-white rounded-lg hover:bg-[#16213e] transition-colors font-medium"
           >
-            ✓ Klart! Du har klarat alla nivåer
+            Avsluta övningen
           </button>
         )}
       </div>

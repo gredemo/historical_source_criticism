@@ -14,7 +14,7 @@ const themes = [
   },
 ];
 
-export default function LandingPage({ sources, onSelectSource, onShowDashboard, showDashboard, onResetProgress }) {
+export default function LandingPage({ sources, onSelectSource, onShowDashboard, showDashboard, onResetProgress, allProgress }) {
   const [openTheme, setOpenTheme] = useState(null);
 
   const toggleTheme = (theme) => {
@@ -23,6 +23,14 @@ export default function LandingPage({ sources, onSelectSource, onShowDashboard, 
 
   // Hitta rätt source-objekt utifrån id
   const getSource = (id) => sources.find(s => s.id === id);
+
+  // Texten under varje källa: ny, påbörjad eller klar
+  const getStatus = (id) => {
+    const saved = allProgress[id];
+    if (saved?.level3 === 'completed') return '✓ Klar. Klicka för att göra om';
+    if (saved?.level1_step1 === 'completed') return 'Påbörjad. Klicka för att fortsätta';
+    return 'Klicka för att börja';
+  };
 
   return (
     <div style={{ minHeight: '100vh', background: '#fdfbf7', fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}>
@@ -209,7 +217,7 @@ export default function LandingPage({ sources, onSelectSource, onShowDashboard, 
                         onMouseLeave={(e) => e.currentTarget.style.background = i % 2 === 0 ? '#fdfbf7' : 'white'}
                       >
                         <h4 style={{ fontWeight: '600', color: '#1a1a2e', marginBottom: '0.25rem' }}>{source.title}</h4>
-                        <p style={{ fontSize: '0.88rem', color: '#888', margin: 0 }}>Klicka för att påbörja analysen →</p>
+                        <p style={{ fontSize: '0.88rem', color: '#888', margin: 0 }}>{getStatus(source.id)}</p>
                       </button>
                     ))}
                   </div>

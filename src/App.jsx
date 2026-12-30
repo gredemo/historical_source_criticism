@@ -22,17 +22,23 @@ function App() {
   const [selectedSource, setSelectedSource] = useState(null);
   const [currentLevel, setCurrentLevel] = useState(1);
 
-  // Laddar framsteg från webbläsaren
-  const [progress, setProgress] = useState(() => {
-    const saved = localStorage.getItem('kallanalys_progress');
-    return saved ? JSON.parse(saved) : {
-      level1_step1: 'unlocked',
-      level1_step2: 'locked',
-      level1_step3: 'locked',
-      level2: 'locked',
-      level3: 'locked'
-    };
+    // Så ser framstegen ut för en källa man inte har börjat med
+  const startProgress = {
+    level1_step1: 'unlocked',
+    level1_step2: 'locked',
+    level1_step3: 'locked',
+    level2: 'locked',
+    level3: 'locked'
+  };
+
+  // Laddar framsteg från webbläsaren, sparade för varje källa för sig
+  const [allProgress, setAllProgress] = useState(() => {
+    const saved = localStorage.getItem('kallanalys_progress_v2');
+    return saved ? JSON.parse(saved) : {};
   });
+
+  // Framstegen för den källa som är öppen just nu
+  const progress = allProgress[selectedSource?.id] || startProgress;
 
   const [showDashboard, setShowDashboard] = useState(false);
 
@@ -42,30 +48,46 @@ function App() {
     }
   }, []);
 
-  // Sparar framsteg när de ändras
+    // Sparar framsteg när de ändras
   useEffect(() => {
-    localStorage.setItem('kallanalys_progress', JSON.stringify(progress));
-  }, [progress]);
+    localStorage.setItem('kallanalys_progress_v2', JSON.stringify(allProgress));
+  }, [allProgress]);
+
+  // Öppnar en källa där eleven slutade sist
+  const openSource = (source) => {
+    const saved = allProgress[source.id] || startProgress;
+
+    if (saved.level3 === 'completed') {
+      // Källan är redan klar: börja om från början
+      setAllProgress(prev => ({ ...prev, [source.id]: startProgress }));
+      setCurrentLevel(1);
+    } else if (saved.level2 === 'completed') {
+      setCurrentLevel(3);
+    } else if (saved.level1_step3 === 'completed') {
+      setCurrentLevel(2);
+    } else {
+      setCurrentLevel(1);
+    }
+
+    setSelectedSource(source);
+    trackSourceSelected(source.title);
+  };
 
   // Logik för att låsa upp nästa steg
   const unlockNext = (completedStep) => {
     const steps = ['level1_step1', 'level1_step2', 'level1_step3', 'level2', 'level3'];
-    const currentIndex = steps.indexOf(completedStep);
-    
-    if (currentIndex < steps.length - 1) {
-      setProgress(prev => ({
-        ...prev,
-        [completedStep]: 'completed',
-        [steps[currentIndex + 1]]: 'unlocked'
-      }));
-    } else {
-      setProgress(prev => ({ ...prev, [completedStep]: 'completed' }));
-    }
+    const nextStep = steps[steps.indexOf(completedStep) + 1];
+
+    setAllProgress(prev => {
+      const updated = { ...(prev[selectedSource.id] || startProgress), [completedStep]: 'completed' };
+      if (nextStep) updated[nextStep] = 'unlocked';
+      return { ...prev, [selectedSource.id]: updated };
+    });
   };
 
   const resetProgress = () => {
     if(confirm("Vill du verkligen nollställa alla framsteg?")) {
-      localStorage.removeItem('kallanalys_progress');
+      localStorage.removeItem('kallanalys_progress_v2');
       window.location.reload();
     }
   };
@@ -89,12 +111,8 @@ function App() {
     return (
       <LandingPage
         sources={sources}
-        onSelectSource={(source) => {
-          setSelectedSource(source);
-          setCurrentLevel(1);
-          trackSourceSelected(source.title);
-          trackLevelStarted(1, 1);
-        }}
+                onSelectSource={openSource}
+        allProgress={allProgress}
         onShowDashboard={() => setSelectedSource('__dashboard__')}
         showDashboard={showDashboard}
         onResetProgress={resetProgress}
